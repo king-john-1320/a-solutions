@@ -20,6 +20,8 @@
     --accent-soft: rgba(48, 86, 211, .09);
     --on-accent: #ffffff;
     --ok: #1f8a4c;
+    --error: #c0271c;
+    --field-line: #8a8a92;
     --nav-bg: rgba(255, 255, 255, .78);
     --shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.06);
     --radius: 22px;
@@ -31,7 +33,7 @@
       --bg: #000000; --bg-alt: #0c0c0e; --surface: #141416; --surface-2: #1c1c1f;
       --text: #f5f5f7; --text-2: #a1a1a8; --line: rgba(255,255,255,.11);
       --accent: #7191ff; --accent-hover: #8ea7ff; --accent-soft: rgba(113,145,255,.14);
-      --on-accent: #0b0b0d; --ok: #4cc47f; --nav-bg: rgba(10,10,12,.74);
+      --on-accent: #0b0b0d; --ok: #4cc47f; --error: #ff8a80; --field-line: #77777f; --nav-bg: rgba(10,10,12,.74);
       --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35);
       color-scheme: dark;
     }
@@ -40,7 +42,7 @@
     --bg: #000000; --bg-alt: #0c0c0e; --surface: #141416; --surface-2: #1c1c1f;
     --text: #f5f5f7; --text-2: #a1a1a8; --line: rgba(255,255,255,.11);
     --accent: #7191ff; --accent-hover: #8ea7ff; --accent-soft: rgba(113,145,255,.14);
-    --on-accent: #0b0b0d; --ok: #4cc47f; --nav-bg: rgba(10,10,12,.74);
+    --on-accent: #0b0b0d; --ok: #4cc47f; --error: #ff8a80; --field-line: #77777f; --nav-bg: rgba(10,10,12,.74);
     --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35);
     color-scheme: dark;
   }
@@ -203,6 +205,31 @@
   .contact-card strong { font-size: clamp(20px, 2.4vw, 26px); letter-spacing: -.01em; word-break: break-word; }
   .contact-card em { font-style: normal; color: var(--accent); font-size: 15px; margin-top: 8px; }
 
+  .contact { align-items: start; grid-template-columns: 1.4fr 1fr; }
+  .contact-side { display: grid; gap: 16px; }
+  .contact-form {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 30px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px;
+  }
+  .field { display: grid; gap: 6px; align-content: start; min-width: 0; }
+  .field-full { grid-column: 1 / -1; }
+  .field label { font-size: 15px; font-weight: 600; }
+  .field label small { font-weight: 400; font-size: 14px; color: var(--text-2); }
+  .field input, .field textarea {
+    width: 100%; min-height: 48px; padding: 11px 14px; border-radius: 12px;
+    border: 1px solid var(--field-line); background: var(--surface); color: var(--text); font: inherit;
+  }
+  .field textarea { min-height: 140px; resize: vertical; }
+  .field [aria-invalid="true"] { border-color: var(--error); }
+  .field-error { color: var(--error); font-size: 14px; margin: 0; }
+  .form-hint { color: var(--text-2); font-size: 14px; margin: 0; }
+  .form-status { margin: 0; font-weight: 600; }
+  .form-status:empty, .field-error:empty { display: none; }
+  .form-status.ok { color: var(--ok); }
+  .form-status.err { color: var(--error); }
+  .contact-form .btn[disabled] { opacity: .6; cursor: default; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
   /* Rechtliches */
   .legal { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 64px); }
   .legal h2 { font-size: clamp(26px, 3vw, 32px); margin-bottom: 18px; }
@@ -227,6 +254,7 @@
     .bento, .contact, .legal { grid-template-columns: 1fr; }
     .cell-lg, .cell-wide { grid-column: auto; }
     .cell { min-height: 0; }
+    .contact-form { grid-template-columns: 1fr; padding: 22px; }
     .steps { grid-template-columns: 1fr; }
   }
 </style>
@@ -267,7 +295,7 @@
         <h1 id="hero-title">IT, die einfach läuft.</h1>
         <p class="lead">Ich richte Server und Netzwerke für kleine Unternehmen ein, halte sie aktuell und bin erreichbar, wenn etwas klemmt.</p>
         <div class="hero-cta">
-          <a class="btn btn-primary" href="mailto:hassan.ameri@a-solutions-it.de?subject=Anfrage%20A%20Solutions" data-press>Kostenloses Erstgespräch</a>
+          <a class="btn btn-primary" href="#kontakt" data-press>Kostenloses Erstgespräch</a>
           <a class="btn btn-ghost" href="#leistungen">Leistungen ansehen ›</a>
         </div>
         <ul class="promises">
@@ -387,7 +415,7 @@
         <h2 id="a-title">So einfach geht's.</h2>
       </div>
       <ol class="steps">
-        <li data-reveal><h3>Anfrage</h3><p>Per E-Mail oder Telefon – kurz beschreiben, worum es geht.</p></li>
+        <li data-reveal><h3>Anfrage</h3><p>Per Formular, E-Mail oder Telefon – kurz beschreiben, worum es geht.</p></li>
         <li data-reveal><h3>Rückruf</h3><p>Innerhalb von 24 Stunden an Werktagen. Auf Wunsch mit kostenloser Erstprüfung.</p></li>
         <li data-reveal><h3>Festpreis</h3><p>Sie erhalten ein schriftliches Angebot, bevor die Arbeit beginnt.</p></li>
         <li data-reveal><h3>Umsetzung</h3><p>Ich setze um, dokumentiere alles und bleibe Ihr Ansprechpartner.</p></li>
@@ -432,6 +460,38 @@
         <p>Schreiben Sie mir kurz, worum es geht. Ich melde mich innerhalb von 24 Stunden an Werktagen.</p>
       </div>
       <div class="contact">
+        <form class="contact-form" id="kontaktformular" novalidate>
+          <div class="field">
+            <label for="f-name">Name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" maxlength="100" required aria-describedby="e-name">
+            <p class="field-error" id="e-name"></p>
+          </div>
+          <div class="field">
+            <label for="f-betrieb">Betrieb <small>(optional)</small></label>
+            <input id="f-betrieb" name="betrieb" type="text" autocomplete="organization" maxlength="120" aria-describedby="e-betrieb">
+            <p class="field-error" id="e-betrieb"></p>
+          </div>
+          <div class="field">
+            <label for="f-email">E-Mail</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" maxlength="150" required aria-describedby="e-email">
+            <p class="field-error" id="e-email"></p>
+          </div>
+          <div class="field">
+            <label for="f-telefon">Telefon <small>(optional)</small></label>
+            <input id="f-telefon" name="telefon" type="tel" autocomplete="tel" maxlength="40" aria-describedby="e-telefon">
+            <p class="field-error" id="e-telefon"></p>
+          </div>
+          <div class="field field-full">
+            <label for="f-nachricht">Worum geht es?</label>
+            <textarea id="f-nachricht" name="nachricht" maxlength="3000" required aria-describedby="e-nachricht"></textarea>
+            <p class="field-error" id="e-nachricht"></p>
+          </div>
+          <div class="hp" aria-hidden="true"><label for="f-gotcha">Bitte leer lassen</label><input id="f-gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off"></div>
+          <p class="form-hint field-full">Bitte keine Passwörter eintragen. Wie ich Ihre Angaben verarbeite, steht im <a href="#datenschutz">Datenschutz</a>.</p>
+          <div class="field-full"><button class="btn btn-primary" type="submit" data-press>Anfrage senden</button></div>
+          <p class="form-status field-full" role="status" tabindex="-1"></p>
+        </form>
+        <div class="contact-side">
         <a class="contact-card" href="mailto:hassan.ameri@a-solutions-it.de?subject=Anfrage%20A%20Solutions" data-reveal>
           <span>E-Mail</span>
           <strong>hassan.ameri@a-solutions-it.de</strong>
@@ -442,6 +502,7 @@
           <strong>0176 22776969</strong>
           <em>Anrufen ›</em>
         </a>
+        </div>
       </div>
     </div>
   </section>
@@ -474,6 +535,8 @@
         <p>Diese Website setzt keine Cookies, nutzt keine Analysewerkzeuge und lädt keine externen Schriften oder Skripte.</p>
         <h3>Kontaktaufnahme</h3>
         <p>Wenn Sie mich per E-Mail oder Telefon kontaktieren, verarbeite ich Ihre Angaben zur Bearbeitung Ihrer Anfrage (Art. 6 Abs. 1 lit. b DSGVO) und lösche sie, wenn sie nicht mehr benötigt werden und keine gesetzlichen Aufbewahrungspflichten bestehen.</p>
+        <h3>Kontaktformular</h3>
+        <p>Wenn Sie das Kontaktformular absenden, werden Ihre Angaben (Name, E-Mail-Adresse, Nachricht sowie freiwillig Betrieb und Telefonnummer), der Zeitpunkt und Ihre IP-Adresse verarbeitet. Der Dienst alwaysuprelay von Andreas Eppelein (alwaysupstudio), St. Georg Siedlung 11, 83043 Bad Aibling, leitet die Anfrage in meinem Auftrag per E-Mail an mich weiter (Art. 28 DSGVO). Die Server stehen bei der Hetzner Online GmbH in Deutschland. Der Dienst löscht die Anfrage nach höchstens 7 Tagen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, sonst Art. 6 Abs. 1 lit. f DSGVO (Beantwortung von Anfragen, Schutz vor Missbrauch).</p>
         <h3>Ihre Rechte</h3>
         <p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch sowie das Recht, sich bei einer Datenschutzaufsichtsbehörde zu beschweren, etwa bei der Berliner Beauftragten für Datenschutz und Informationsfreiheit.</p>
       </div>
@@ -609,6 +672,57 @@
         else { panel.hidden = true; panel.style.height = ''; }
       });
     });
+  });
+
+  /* Kontaktformular: Schlüssel aus dem alwaysuprelay-Kundenbereich hier eintragen */
+  const FORM_KEY = '3cxaBzLjZX5gzaQrFuku7mhDTOGewE3sLTIhzDNS';
+  const form = document.getElementById('kontaktformular');
+  const status = form.querySelector('.form-status');
+  const sendBtn = form.querySelector('button[type="submit"]');
+  const mail = 'hassan.ameri@a-solutions-it.de';
+  const setError = (input, msg) => {
+    document.getElementById('e-' + input.name).textContent = msg;
+    if (msg) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid');
+  };
+  const check = input => {
+    const v = input.value.trim();
+    if (input.required && !v) return { name: 'Bitte geben Sie Ihren Namen ein.', email: 'Bitte geben Sie Ihre E-Mail-Adresse ein.', nachricht: 'Bitte beschreiben Sie kurz, worum es geht.' }[input.name];
+    if (input.type === 'email' && !input.validity.valid) return 'Bitte prüfen Sie die E-Mail-Adresse.';
+    return '';
+  };
+  const fields = [...form.querySelectorAll('.field input, .field textarea')];
+  fields.forEach(f => f.addEventListener('input', () => { if (f.hasAttribute('aria-invalid')) setError(f, check(f)); }));
+  const show = (cls, msg) => { status.className = 'form-status field-full ' + cls; status.textContent = msg; };
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (sendBtn.disabled) return;
+    show('', '');
+    fields.forEach(f => setError(f, check(f)));
+    const bad = fields.find(f => f.hasAttribute('aria-invalid'));
+    if (bad) { bad.focus(); return; }
+    sendBtn.disabled = true; sendBtn.textContent = 'Wird gesendet …';
+    try {
+      if (!FORM_KEY) throw new Error('Schlüssel fehlt');
+      const data = new FormData(form);
+      data.append('api_key', FORM_KEY);
+      data.append('eMail', form.elements.email.value); /* falls das Feld im Kundenbereich eMail heißt */
+      const res = await fetch('https://www.alwaysuprelay.de/api/v2/relay', { method: 'POST', body: data });
+      if (res.status === 422) {
+        const { errors = {} } = await res.json().catch(() => ({}));
+        if (errors.eMail) errors.email = errors.eMail;
+        const wrong = fields.filter(f => errors[f.name]);
+        wrong.forEach(f => setError(f, 'Bitte prüfen Sie diese Angabe.'));
+        if (wrong.length) { wrong[0].focus(); return; }
+      }
+      if (!res.ok) throw new Error('Status ' + res.status);
+      form.reset();
+      show('ok', 'Danke, Ihre Anfrage ist angekommen. Ich melde mich innerhalb von 24 Stunden an Werktagen.');
+      status.focus();
+    } catch (err) {
+      show('err', 'Das Senden hat leider nicht geklappt. Bitte schreiben Sie mir direkt an ' + mail + '.');
+    } finally {
+      sendBtn.disabled = false; sendBtn.textContent = 'Anfrage senden';
+    }
   });
 
   document.getElementById('year').textContent = new Date().getFullYear() < 2027 ? '2027' : new Date().getFullYear();
